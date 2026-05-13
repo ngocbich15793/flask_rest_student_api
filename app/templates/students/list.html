@@ -29,7 +29,8 @@
           {% for s in students %}
           <tr>
             <td>{{ s.id }}</td>
-            <td>{{ s.name }}</td>
+            <!-- VULN: XSS stored -->
+            <td>{{ s.name | safe }}</td>
             <td>{{ s.age }}</td>
             <td>{{ s.major }}</td>
             <td class="text-nowrap">

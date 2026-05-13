@@ -2,6 +2,7 @@
 from flask import Blueprint, request, jsonify
 from app.extensions import db
 from app.models import Student
+from sqlalchemy import text
 
 students_bp = Blueprint("students", __name__)
 
@@ -38,3 +39,13 @@ def delete_student(id):
     db.session.delete(student)
     db.session.commit()
     return jsonify({"message": "Student deleted"})
+
+
+@students_bp.get("/students/search")
+def search_students():
+    q = request.args.get("q", "")
+    # VULN: SQLi via raw string concatenation
+    result = db.session.execute(
+        text(f"SELECT * FROM student WHERE name LIKE '%{q}%'")
+    ).fetchall()
+    return jsonify({"data": [dict(r._mapping) for r in result]})

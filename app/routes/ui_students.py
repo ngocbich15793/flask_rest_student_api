@@ -52,3 +52,10 @@ def ui_delete_student(student_id):
     db.session.delete(student)
     db.session.commit()
     return redirect(url_for("ui_students.ui_list_students"))
+
+
+@ui_students_bp.get("/students/<int:student_id>")
+def ui_view_student(student_id):
+    # VULN: IDOR - không check session, ai cũng xem được
+    student = Student.query.get_or_404(student_id)
+    return render_template("students/detail.html", student=student)
