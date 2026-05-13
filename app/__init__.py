@@ -1,5 +1,4 @@
 from flask import Flask
-from .routes.students import students_bp
 from .extensions import db
 
 def create_app(config_object="config.Config"):
@@ -15,9 +14,11 @@ def create_app(config_object="config.Config"):
 
     from .routes.students import students_bp
     from .routes.ui_students import ui_students_bp
+    from .routes.auth import auth_bp
 
     app.register_blueprint(students_bp, url_prefix="/api")
     app.register_blueprint(ui_students_bp, url_prefix="/ui")
+    app.register_blueprint(auth_bp, url_prefix="/ui")
 
     with app.app_context():
         db.create_all()
