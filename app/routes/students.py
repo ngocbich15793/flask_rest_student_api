@@ -46,6 +46,7 @@ def search_students():
     q = request.args.get("q", "")
     # VULN: SQLi via raw string concatenation
     result = db.session.execute(
-        text(f"SELECT * FROM student WHERE name LIKE '%{q}%'")
+        text("SELECT * FROM student WHERE name LIKE :q"),
+        {"q": f"%{q}%"}
     ).fetchall()
     return jsonify({"data": [dict(r._mapping) for r in result]})
