@@ -34,7 +34,8 @@ def login():
             session["role"] = user.role
             return redirect(url_for("ui_students.ui_list_students"))
         error = "Invalid username or password."
-    return render_template("auth/login.html", error=error)
+        return render_template("auth/login.html", error=error), 401
+    return render_template("auth/login.html", error=error)            # GET: 200
 
 
 @auth_bp.get("/logout")
