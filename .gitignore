@@ -21,3 +21,17 @@ instance/
 # OS
 .DS_Store
 Thumbs.db
+
+logs/
+.env.*
+run.md
+run.txt
+secure_files.txt
+test.json
+vuln_files.txt
+cookie.txt
+__pycache__/
+*.pyc
+venv/
+.venv/
+!.env.example

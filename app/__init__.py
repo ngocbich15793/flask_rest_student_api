@@ -1,5 +1,9 @@
 from flask import Flask
 from .extensions import db
+from dotenv import load_dotenv
+load_dotenv()
+from app.logging_middleware import register_logging
+
 
 def create_app(config_object="config.Config"):
     app = Flask(
@@ -8,6 +12,7 @@ def create_app(config_object="config.Config"):
         template_folder="templates",
         static_folder="static",
     )
+    register_logging(app)
     app.config.from_object(config_object)
 
     db.init_app(app)
