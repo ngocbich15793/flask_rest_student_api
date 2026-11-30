@@ -35,6 +35,7 @@ def login():
             session["username"] = user.username
             session["role"] = user.role
             return redirect(url_for("ui_students.ui_list_students"))
+        return render_template("auth/login.html", error=error), 401
     return render_template("auth/login.html", error=error)
 
 @auth_bp.get("/logout")
