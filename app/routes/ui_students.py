@@ -55,6 +55,7 @@ def ui_delete_student(student_id):
 
 
 @ui_students_bp.get("/students/<int:student_id>")
+@login_required
 def ui_view_student(student_id):
     # VULN: IDOR - không check session, ai cũng xem được
     student = Student.query.get_or_404(student_id)
