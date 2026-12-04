@@ -20,7 +20,7 @@ Flask AppSec Lab  ->  Logging middleware  ->  Splunk (Docker)  ->  SPL detection
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | Clean code with auth system |
+| `main` | Base code with auth system, logging middleware (JSON log + Splunk HEC) and investigation write-ups |
 | `vulnerable` | Intentional SQLi, XSS, IDOR, plaintext passwords |
 | `secure-version` | Patched (bcrypt, parameterized queries, output escaping, login required on student detail) |
 
